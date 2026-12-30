@@ -21,7 +21,8 @@ const email = read('config', 'user.email');
 const source = read('rev-parse', '--short', 'HEAD');
 
 const scratch = path.join(out, '.git');
-const git = (...args) => execFileSync('git', args, { cwd: out, stdio: 'inherit' });
+// Some of the built files sit deeper than Windows allows by default; this lets Git handle them.
+const git = (...args) => execFileSync('git', ['-c', 'core.longpaths=true', ...args], { cwd: out, stdio: 'inherit' });
 fs.rmSync(scratch, { recursive: true, force: true });
 try {
   git('init', '--quiet', '--initial-branch=gh-pages');
