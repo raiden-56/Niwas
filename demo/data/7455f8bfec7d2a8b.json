@@ -1,0 +1,1 @@
+{"data":[{"id":"01a2c595-3287-78c7-9d47-59c81998b990","payment_id":"01a2c595-323f-7a3c-aed8-a40696faa3be","payment_no":"PAY-2026-000060","gross_amount":5000000,"platform_fee_amount":0,"gateway_fee_amount":0,"net_amount":5000000,"status":"PENDING","bank_reference":null,"settled_at":null,"created_at":"2026-12-30T06:13:39.062Z"}],"next_cursor":null}

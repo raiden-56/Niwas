@@ -1,0 +1,40 @@
+1:"$Sreact.fragment"
+2:"/Niwas/_next/static/chunks/2qo9znr4f1ba9.js"
+3:I[53183,["$2"],"AuthProvider"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:I[22016,["$2"],""]
+8:"/Niwas/_next/static/chunks/1j7h91fdqclav.js"
+9:"/Niwas/_next/static/chunks/1wac8dn37-f1r.js"
+a:I[3804,["$2","$8","$9"],"AppShell"]
+b:"/Niwas/_next/static/chunks/2bwi_wjdtbwcw.js"
+c:I[52390,["$2","$8","$9","$b"],"default"]
+d:I[38880,["$2","$8","$9"],"EmptyState"]
+e:I[54790,["$2","$8","$9"],"ButtonLink"]
+12:I[47257,["$2"],"ClientPageRoot"]
+13:"/Niwas/_next/static/chunks/456wuz9b6c7ff.js"
+14:I[86418,["$2","$8","$9","$13"],"default"]
+17:I[97367,["$2"],"OutletBoundary"]
+18:"$Sreact.suspense"
+1a:"ViewportBoundary"
+1b:I[97367,["$2"],"$1a"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+20:"/Niwas/_next/static/chunks/43_kyev-7ock4.js"
+21:I[31823,["$2","$20"],"default"]
+:HL["/Niwas/_next/static/chunks/2z14o-h4k2syu.css","style"]
+:HL["/Niwas/_next/static/chunks/2cc_wt5z9g3jh.css","style"]
+:HL["/Niwas/_next/static/chunks/1zh5t62njtui7.css","style"]
+:HC["/",""]
+:HL["/Niwas/_next/static/chunks/3edfajs-uxpor.css","style"]
+10:X
+11:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L12",null,{"Component":"$14","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@15","$@16"]}}],[["$","script","script-0",{"src":"/Niwas/_next/static/chunks/456wuz9b6c7ff.js","async":true,"nonce":"$undefined"}]],["$","$L17",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@19"}]}]]}],"p":false,"v":null}}]]
+f:[["children",{"s":"settlements","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$10"},"c":"$Q11"}]]
+7:[["children",{"s":"(app)","h":512,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/Niwas/_next/static/chunks/1j7h91fdqclav.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/Niwas/_next/static/chunks/1wac8dn37-f1r.js","async":true,"nonce":"$undefined"}]],["$","$La",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","error":"$c","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/Niwas/_next/static/chunks/2bwi_wjdtbwcw.js","async":true,"nonce":"$undefined"}]],"template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"Not found"}],["$","$Ld",null,{"title":"Not found","action":["$","$Le",null,{"href":"/","children":"Go to your home page"}],"children":["$","p",null,{"children":"This record does not exist, or it is not part of your account."}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}],"p":false,"v":null},"c":"$Qf"}]]
+0:{"P":null,"c":["","settlements",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Niwas/_next/static/chunks/2z14o-h4k2syu.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/Niwas/_next/static/chunks/2cc_wt5z9g3jh.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/Niwas/_next/static/chunks/1zh5t62njtui7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/Niwas/_next/static/chunks/2qo9znr4f1ba9.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en-IN","children":["$","body",null,{"children":["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"UHwDUq_page","children":[["$","title",null,{"children":"Page not found · Niwas"}],["$","div",null,{"className":"UHwDUq_box","children":[["$","h1",null,{"children":"Page not found"}],["$","p",null,{"className":"UHwDUq_text","children":"There is nothing at this address. It may have been mistyped, or the record may no longer exist."}],["$","p",null,{"children":["$","$L6",null,{"href":"/","children":"Go to your home page"}]}]]}]]}],[["$","link","0",{"rel":"stylesheet","href":"/Niwas/_next/static/chunks/3edfajs-uxpor.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1b",null,{"children":"$L1c"}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$18",null,{"name":"Next.Metadata","children":"$L1f"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$21",[["$","link","0",{"rel":"stylesheet","href":"/Niwas/_next/static/chunks/2z14o-h4k2syu.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/Niwas/_next/static/chunks/2cc_wt5z9g3jh.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/Niwas/_next/static/chunks/1zh5t62njtui7.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","3",{"rel":"stylesheet","href":"/Niwas/_next/static/chunks/3edfajs-uxpor.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"jnX5Rsr1vzbHs8L2Zaftt"}
+10:C
+15:{}
+16:"$11:0:1:d:r:props:children:0:props:serverProvidedParams:params"
+1c:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f6f6f3"}]]
+19:null
+1f:[["$","title","0",{"children":"Niwas"}],["$","meta","1",{"name":"description","content":"Rent, leases and maintenance for owners, property managers, tenants and vendors."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","meta","3",{"name":"format-detection","content":"telephone=no, address=no, email=no"}]]
