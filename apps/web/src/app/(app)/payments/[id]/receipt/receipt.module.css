@@ -1,0 +1,182 @@
+.sheet {
+  padding: var(--s5) var(--s4);
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.sheet > * + * {
+  margin-top: var(--s5);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s3) var(--s5);
+  padding-bottom: var(--s4);
+  border-bottom: 3px double var(--ink-2);
+}
+
+.organization {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.kind {
+  color: var(--ink-2);
+}
+
+.numbers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.numbers dt,
+.facts dt {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.amountRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s1) var(--s4);
+  padding: var(--s3) var(--s4);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background: var(--sunken);
+}
+
+.amountLabel {
+  font-weight: 500;
+}
+
+.amount {
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3) var(--s5);
+}
+
+.facts dd {
+  overflow-wrap: anywhere;
+}
+
+.wrap {
+  overflow-wrap: anywhere;
+}
+
+.totals {
+  width: 100%;
+}
+
+.totals th,
+.totals td {
+  padding: var(--s2) 0;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.totals td {
+  padding-left: var(--s4);
+  text-align: right;
+}
+
+.totals tr:first-child th,
+.totals tr:first-child td {
+  border-top: var(--hairline);
+}
+
+.totals .balance th,
+.totals .balance td {
+  border-top: 1px solid var(--ink-2);
+  border-bottom: 3px double var(--ink-2);
+  font-weight: 600;
+}
+
+.foot {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+@media (min-width: 560px) {
+  .sheet {
+    padding: var(--s6);
+  }
+
+  /* As many columns as fit, four at most, so the sheet reads across a wide window. */
+  .facts {
+    grid-template-columns: repeat(auto-fit, minmax(max(200px, (100% - 3 * var(--s5)) / 4), 1fr));
+  }
+
+  .numbers {
+    text-align: right;
+  }
+}
+
+/* On paper: the receipt alone, black on white, on an A4 page. */
+@page {
+  size: A4;
+  margin: 18mm;
+}
+
+@media print {
+  .sheet {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+    color: #000;
+  }
+
+  .head {
+    border-bottom-color: #000;
+  }
+
+  .amountRow {
+    border: 1px solid #000;
+    background: #fff;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .numbers {
+    text-align: right;
+  }
+
+  .numbers dt,
+  .facts dt,
+  .kind,
+  .foot {
+    color: #333;
+  }
+
+  .totals .balance th,
+  .totals .balance td {
+    border-color: #000;
+  }
+
+  .sheet,
+  .amountRow,
+  .totals {
+    break-inside: avoid;
+  }
+}

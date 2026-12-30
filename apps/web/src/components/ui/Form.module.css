@@ -1,0 +1,54 @@
+.form > * + * {
+  margin-top: var(--s4);
+}
+
+.footer {
+  padding-top: var(--s2);
+}
+
+.footer > * + * {
+  margin-top: var(--s3);
+}
+
+.actions,
+.actionsEnd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+}
+
+.actionsEnd {
+  justify-content: flex-end;
+}
+
+.message {
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  background: var(--danger-wash);
+  color: var(--danger);
+  font-size: var(--text-md);
+}
+
+.message:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.messageEmpty {
+  display: none;
+}
+
+.messageList {
+  margin-top: var(--s2);
+  padding-left: var(--s4);
+  list-style: disc;
+}
+
+@media (max-width: 479px) {
+  .actions > *,
+  .actionsEnd > * {
+    flex: 1 1 100%;
+  }
+}

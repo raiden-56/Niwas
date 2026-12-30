@@ -1,0 +1,7 @@
+.outcome > * + * {
+  margin-top: var(--s4);
+}
+
+.outcome:empty {
+  display: none;
+}

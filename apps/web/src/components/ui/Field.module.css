@@ -1,0 +1,211 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.control {
+  display: block;
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  font-size: var(--text-md);
+  line-height: 1.4;
+  transition:
+    border-color var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+}
+
+.control::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.control:hover:not(:disabled) {
+  border-color: var(--ink-2);
+}
+
+/* Focus: the border takes the accent and a soft ring opens around it. The transparent outline keeps the ring visible in forced-colours mode. */
+.control:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.control:disabled,
+.control[readonly] {
+  background: var(--sunken);
+  box-shadow: none;
+  color: var(--ink-2);
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.control[aria-invalid='true']:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 20%, transparent);
+}
+
+.textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.select {
+  appearance: none;
+  padding-right: var(--s6);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%23646d68' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+}
+
+.affixed {
+  display: flex;
+  align-items: stretch;
+}
+
+.affix {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--s3);
+  border: 1px solid var(--control-border);
+  background: var(--sunken);
+  color: var(--ink-2);
+  font-size: var(--text-md);
+  white-space: nowrap;
+}
+
+.affix:first-child {
+  border-right: 0;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.affix:last-child {
+  border-left: 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.affixed .control {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.affixed .affix:first-child + .control {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.affixed .control:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.money .control {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.hint {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.error {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+}
+
+.box {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--accent);
+}
+
+.checkLabel {
+  display: block;
+  font-size: var(--text-md);
+  color: var(--ink);
+}
+
+.radios {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin-top: var(--s1);
+}
+
+.radiosInline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+  margin-top: var(--s1);
+}
+
+.radio {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  min-height: 28px;
+}
+
+.radioDescription {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.group {
+  padding-top: var(--s2);
+}
+
+.groupLegend {
+  width: 100%;
+  padding-bottom: var(--s2);
+  border-bottom: var(--hairline);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.groupBody {
+  margin-top: var(--s4);
+}
+
+.groupBody > * + * {
+  margin-top: var(--s4);
+}
+
+/* Phones: 16px text stops the browser zooming in when a field takes focus. */
+@media (max-width: 639px) {
+  .control,
+  .affix {
+    font-size: 1rem;
+  }
+}

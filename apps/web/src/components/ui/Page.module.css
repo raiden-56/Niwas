@@ -1,0 +1,156 @@
+/* A screen's content arrives once, with one short fade and rise. */
+.body {
+  animation: rise-in var(--t-enter) var(--ease) both;
+}
+
+.body > * + * {
+  margin-top: var(--s6);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.back {
+  align-self: flex-start;
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s4) var(--s5);
+}
+
+.headerText {
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+/* A reference number or a period, above the title. */
+.eyebrow {
+  margin-bottom: var(--s1);
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+}
+
+.title {
+  overflow-wrap: anywhere;
+}
+
+.lede {
+  margin-top: var(--s2);
+  color: var(--ink-2);
+  max-width: 70ch;
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.section {
+  min-width: 0;
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s4);
+  min-height: 32px;
+}
+
+.sectionTitle {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.sectionActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  font-size: var(--text-sm);
+}
+
+.sectionDescription {
+  margin-top: var(--s1);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  max-width: 75ch;
+}
+
+.sectionBody {
+  margin-top: var(--s4);
+}
+
+.card {
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.cardPadded {
+  padding: var(--s4);
+}
+
+.cardTitle {
+  margin-bottom: var(--s3);
+}
+
+@media (min-width: 640px) {
+  .cardPadded {
+    padding: var(--s5);
+  }
+}
+
+@media (max-width: 479px) {
+  .headerActions,
+  .headerActions > * {
+    width: 100%;
+  }
+}
+
+@media print {
+  .body {
+    animation: none;
+  }
+
+  .body > * + * {
+    margin-top: var(--s5);
+  }
+
+  /* The empty place where messages appear on screen takes no room on paper. */
+  .body > :empty {
+    display: none;
+  }
+
+  .card {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}

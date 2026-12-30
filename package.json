@@ -1,0 +1,33 @@
+{
+  "name": "property-management",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Niwas, a property management platform: modular monolith API and web app",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "db:up": "docker compose -f infrastructure/docker/docker-compose.yml --env-file .env up -d --wait",
+    "db:down": "docker compose -f infrastructure/docker/docker-compose.yml --env-file .env down",
+    "db:migrate": "npm run migrate -w @pm/api",
+    "db:reset": "npm run migrate -w @pm/api -- --reset",
+    "db:seed": "node scripts/seed.mjs",
+    "build": "npm run build -w @pm/api && npm run build -w @pm/web",
+    "build:api": "npm run build -w @pm/api",
+    "start:api": "npm run start -w @pm/api",
+    "start:web": "npm run start -w @pm/web",
+    "dev:api": "npm run dev -w @pm/api",
+    "dev:web": "npm run dev -w @pm/web",
+    "test": "npm run test -w @pm/api",
+    "test:e2e": "node --test --test-concurrency=1 \"tests/e2e/*.test.mjs\"",
+    "demo:capture": "node scripts/demo/capture.cjs",
+    "demo:build": "node scripts/demo/build.mjs",
+    "demo:serve": "node scripts/demo/serve.mjs",
+    "demo:publish": "node scripts/demo/publish.mjs"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "@pm/types",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API contract types shared by the API and the web app. Declarations only, no runtime code.",
+  "types": "index.d.ts",
+  "files": ["index.d.ts"]
+}

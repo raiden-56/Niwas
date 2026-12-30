@@ -1,0 +1,260 @@
+/* Rows in the request lists */
+.rowLine {
+  display: block;
+}
+
+.timeLeft,
+.overdue {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.overdue {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+/* The job */
+/* The job on the left and the vendor's quotation on the right once the window is wide; one column on a phone. */
+.requestColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s6);
+  align-items: start;
+}
+
+.requestColumns > * {
+  min-width: 0;
+}
+
+.requestColumns > * > * + * {
+  margin-top: var(--s6);
+}
+
+@media (min-width: 1360px) {
+  .requestColumns {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--s7);
+  }
+}
+
+.jobText > * + * {
+  margin-top: var(--s4);
+}
+
+.subhead {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.subhead + * {
+  margin-top: var(--s1);
+}
+
+/* Builder: one stacked card per line, readable at 360px */
+.lines > * + * {
+  margin-top: var(--s4);
+}
+
+.line {
+  padding: var(--s4);
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.lineHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  width: 100%;
+  padding-bottom: var(--s2);
+  border-bottom: var(--hairline);
+}
+
+.lineTitle {
+  font-weight: 600;
+}
+
+.lineTitle:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.lineBody {
+  margin-top: var(--s4);
+}
+
+.lineBody > * + * {
+  margin-top: var(--s4);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+  align-items: start;
+}
+
+.lineTotal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding-top: var(--s3);
+  border-top: var(--hairline);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.lineTotalValue {
+  font-size: var(--text-md);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.terms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+}
+
+@media (min-width: 640px) {
+  .terms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .termsWide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Totals: figures right-aligned, a rule above the total and a double rule below, as in an account book */
+.totals {
+  padding: var(--s4);
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.totalsTitle {
+  font-size: var(--text-md);
+  padding-bottom: var(--s2);
+  border-bottom: var(--hairline);
+}
+
+.totalsList {
+  margin-top: var(--s2);
+}
+
+.totalsRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s1) 0;
+}
+
+.totalsRow dt {
+  color: var(--ink-2);
+}
+
+.totalsRow dd {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.totalsGrand {
+  margin-top: var(--s2);
+  padding: var(--s2) 0;
+  border-top: 1px solid var(--ink-2);
+  border-bottom: 3px double var(--ink-2);
+  font-weight: 600;
+}
+
+.totalsGrand dt {
+  color: var(--ink);
+}
+
+.totalsGrand dd {
+  font-size: var(--text-lg);
+}
+
+.totalsNote {
+  margin-top: var(--s3);
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.totalsWarning {
+  margin-top: var(--s2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--danger);
+}
+
+/* Read-only quotation: its lines as a list */
+.items {
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.items > li + li {
+  border-top: var(--hairline);
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+}
+
+.itemMain {
+  min-width: 0;
+}
+
+.itemName {
+  display: block;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.itemMeta {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.itemAmount {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The two submit buttons: full width on a phone */
+.submitRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+}
+
+@media (max-width: 479px) {
+  .submitRow > * {
+    flex: 1 1 100%;
+  }
+}
+
+.stack > * + * {
+  margin-top: var(--s5);
+}

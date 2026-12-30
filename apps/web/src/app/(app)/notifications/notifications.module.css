@@ -1,0 +1,43 @@
+.list {
+  overflow: hidden;
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.list > li + li {
+  border-top: var(--hairline);
+}
+
+.read,
+.unread {
+  position: relative;
+  padding-left: var(--s3);
+}
+
+/* Unread: a faint wash and a dot in the margin. Read rows are plain. */
+.unread {
+  background: color-mix(in srgb, var(--accent-wash) 45%, var(--surface));
+}
+
+.unread::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: 12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.rowAction {
+  padding: 0 var(--s4) var(--s2);
+}
+
+@media (forced-colors: active) {
+  .unread::before {
+    background: CanvasText;
+  }
+}

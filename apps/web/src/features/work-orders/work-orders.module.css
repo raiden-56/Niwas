@@ -1,0 +1,135 @@
+/* Rows in the work order lists */
+.rowLine {
+  display: block;
+}
+
+.timing,
+.overdue {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.overdue {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+/* Detail screen: on a phone the things you can do come first; on a wide screen they sit to the right. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+  align-items: start;
+}
+
+.main > * + * {
+  margin-top: var(--s6);
+}
+
+.side > * + * {
+  margin-top: var(--s5);
+}
+
+/* The side column needs room next to the navigation: below this width the actions sit above the content. */
+@media (min-width: 1360px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+
+  .main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .side {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+.headerMeta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+/* Amounts: a short ledger, figures right-aligned, a rule above what is still to pay */
+.ledger {
+  max-width: 420px;
+  padding: var(--s3) var(--s4);
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.ledgerRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s1) 0;
+}
+
+.ledgerRow dt {
+  color: var(--ink-2);
+}
+
+.ledgerRow dd {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ledgerTotal {
+  margin-top: var(--s1);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--ink-2);
+  font-weight: 600;
+}
+
+.ledgerTotal dt {
+  color: var(--ink);
+}
+
+.ledgerNote {
+  margin-top: var(--s2);
+}
+
+/* Variations */
+.variations {
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.variations > li + li {
+  border-top: var(--hairline);
+}
+
+.variation {
+  padding: var(--s3) var(--s4);
+}
+
+.variationHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s1) var(--s3);
+}
+
+.variationAmount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.variationMeta {
+  margin-top: var(--s1);
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.variationText {
+  margin-top: var(--s1);
+}

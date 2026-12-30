@@ -1,0 +1,9 @@
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--ink-2);
+  border-bottom: 3px double var(--ink-2);
+}

@@ -1,0 +1,329 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   The night panel: what the product is, and one object from it
+   ------------------------------------------------------------------------------------------ */
+.showcase {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: var(--s5) var(--s4);
+  overflow: hidden;
+  background: var(--night);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  font-weight: 600;
+}
+
+.headline {
+  max-width: 16ch;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.subhead {
+  display: none;
+  max-width: 34ch;
+  margin-top: var(--s4);
+  color: var(--ink-2);
+  font-size: var(--text-lg);
+  line-height: 1.55;
+}
+
+.object {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   The form
+   ------------------------------------------------------------------------------------------ */
+.formSide {
+  display: flex;
+  justify-content: center;
+  padding: var(--s6) var(--s4) var(--s7);
+}
+
+.main {
+  width: 100%;
+  max-width: 400px;
+}
+
+.main > * + * {
+  margin-top: var(--s5);
+}
+
+.heading {
+  font-size: var(--text-2xl);
+}
+
+.lede {
+  margin-top: var(--s2);
+  color: var(--ink-2);
+}
+
+.dev {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.devCode {
+  padding: 2px 6px;
+  border: var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.alt {
+  padding-top: var(--s4);
+  border-top: var(--hairline);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.demo {
+  padding-top: var(--s4);
+  border-top: var(--hairline);
+}
+
+.demoTitle {
+  font-size: var(--text-md);
+}
+
+.demoHint {
+  margin-top: var(--s1);
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.demoList {
+  margin-top: var(--s3);
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.demoList > li + li {
+  border-top: var(--hairline);
+}
+
+.demoButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--s2) var(--s4);
+  border: 0;
+  background: transparent;
+  text-align: left;
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.demoButton:hover {
+  background: color-mix(in srgb, var(--sunken) 55%, var(--surface));
+}
+
+.demoButton:focus-visible {
+  outline-offset: -2px;
+}
+
+.demoLabel {
+  font-weight: 500;
+}
+
+.demoPhone {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Wide screens: the split
+   ------------------------------------------------------------------------------------------ */
+@media (min-width: 960px) {
+  .page {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+
+  .showcase {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    gap: 0;
+    padding: 40px 48px 0;
+  }
+
+  .pitch {
+    margin-top: 72px;
+  }
+
+  .headline {
+    max-width: 13ch;
+    font-size: 3.25rem;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+
+  .subhead {
+    display: block;
+  }
+
+  .formSide {
+    align-items: center;
+    padding: var(--s7) var(--s6);
+  }
+
+  /* The receipt rises from the bottom edge and runs past it. */
+  .object {
+    display: block;
+    position: absolute;
+    right: 40px;
+    bottom: -72px;
+    width: min(340px, 72%);
+    transform: rotate(-3deg);
+    transform-origin: bottom right;
+  }
+}
+
+/* Short windows: the receipt would crowd the headline, so it gives way. */
+@media (min-width: 960px) and (max-height: 699px) {
+  .object {
+    display: none;
+  }
+}
+
+/* The receipt is paper, so it carries the light ramp whatever surrounds it. */
+.slip,
+.slipBehind {
+  border-radius: 14px;
+  background: #fbfaf6;
+}
+
+.slipBehind {
+  position: absolute;
+  inset: 0;
+  transform: rotate(5deg) translate(14px, -6px);
+  transform-origin: bottom left;
+  background: #e7e5dc;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.slip {
+  --ink: #161a18;
+  --ink-2: #49514d;
+  --ink-3: #646d68;
+  --rule: #dcdbd3;
+  --rule-strong: #c9c8bf;
+  position: relative;
+  padding: var(--s5) var(--s5) 96px;
+  color: var(--ink);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 28px 56px rgba(0, 0, 0, 0.42);
+}
+
+.slipHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.slipTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+.slipRef {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+
+.slipAmount {
+  margin-top: var(--s5);
+  font-size: 2.25rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.slipNote {
+  margin-top: var(--s2);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+/* The tear line. */
+.tear {
+  margin: var(--s5) 0 var(--s4);
+  border-top: 1px dashed var(--rule-strong);
+}
+
+.slipFacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3) var(--s4);
+}
+
+.slipFacts dt {
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+
+.slipFacts dd {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+/* The stamp: brass ink, pressed on at an angle. The one place brass is allowed to be large. */
+.stamp {
+  position: absolute;
+  top: 52px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  border: 2px solid var(--brass);
+  border-radius: 50%;
+  outline: 1px solid var(--brass);
+  outline-offset: -7px;
+  color: var(--brass);
+  line-height: 1.25;
+  transform: rotate(-14deg);
+  opacity: 0.92;
+}
+
+.stamp span:first-child {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.stamp span:last-child {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+}

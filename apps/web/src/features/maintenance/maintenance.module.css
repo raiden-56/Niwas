@@ -1,0 +1,216 @@
+/* Detail screen: on a phone the things you can do come first; on a wide screen they sit to the right. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+  align-items: start;
+}
+
+.main > * + * {
+  margin-top: var(--s6);
+}
+
+.side > * + * {
+  margin-top: var(--s5);
+}
+
+/* The side column needs room next to the navigation: below this width the actions sit above the content. */
+@media (min-width: 1360px) {
+  .withSide {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+
+  .withSide .main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .withSide .side {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+.headerMeta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.description {
+  margin-top: var(--s4);
+  padding-top: var(--s4);
+  border-top: var(--hairline);
+}
+
+.descriptionLabel {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+/* Comments */
+.comments {
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.comments > li + li {
+  border-top: var(--hairline);
+}
+
+.comment {
+  padding: var(--s3) var(--s4);
+}
+
+.commentHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s2);
+}
+
+.commentAuthor {
+  font-weight: 600;
+}
+
+.commentMeta {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.commentBody {
+  margin-top: var(--s1);
+}
+
+.commentScope {
+  margin-top: var(--s1);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+/* A set of checkboxes under one legend */
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.checksLegend {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.checksHint {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.checksList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin-top: var(--s1);
+}
+
+.checkItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  min-height: 28px;
+}
+
+.checkBox {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--accent);
+}
+
+.checkNote {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.checksError {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--danger);
+}
+
+/* Quotation comparison: one column per quotation */
+.compare th,
+.compare td {
+  min-width: 168px;
+}
+
+.compare tbody th {
+  min-width: 132px;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.compareVendor {
+  display: block;
+  color: var(--ink);
+  font-size: var(--text-md);
+  white-space: normal;
+}
+
+.marker {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ok);
+  white-space: normal;
+}
+
+.markerPlain {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  white-space: normal;
+}
+
+.total {
+  font-weight: 600;
+}
+
+.cellText {
+  font-size: var(--text-sm);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.items {
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.items + .items {
+  margin-top: var(--s2);
+}
+
+.itemsSummary {
+  padding: var(--s3) var(--s4);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.itemsBody {
+  padding: 0 var(--s3) var(--s3);
+}
+
+.addForm {
+  margin-top: var(--s4);
+}

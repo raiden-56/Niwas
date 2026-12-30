@@ -1,0 +1,31 @@
+.loading {
+  padding: var(--s5) 0;
+  color: var(--ink-3);
+}
+
+/* Empty and error states: a quiet dashed frame, the reason, and the one thing to do next. */
+.state {
+  padding: var(--s6) var(--s5);
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+.stateTitle {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.stateBody {
+  margin-top: var(--s1);
+  color: var(--ink-2);
+  max-width: 65ch;
+}
+
+.stateAction {
+  margin-top: var(--s4);
+}
+
+.more {
+  margin-top: var(--s4);
+}

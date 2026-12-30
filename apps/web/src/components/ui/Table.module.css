@@ -1,0 +1,138 @@
+.frame {
+  overflow-x: auto;
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Tables are read across many columns, so they are set one step smaller than body text. */
+.table {
+  width: 100%;
+  font-size: 0.875rem;
+}
+
+.table th,
+.table td {
+  padding: var(--s3);
+  border-bottom: var(--hairline);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* The first and last cells line up with the padding of the cards around the table. */
+.table th:first-child,
+.table td:first-child {
+  padding-left: var(--s4);
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: var(--s4);
+}
+
+/* The header is quiet: small muted labels on the card itself, so the rows carry the weight. */
+.table thead th {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  background: color-mix(in srgb, var(--sunken) 55%, var(--surface));
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.table tbody tr {
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.table tbody tr:hover {
+  background: color-mix(in srgb, var(--sunken) 45%, var(--surface));
+}
+
+.table tbody tr:last-child td,
+.table tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+/* Totals row: one firm rule above, on the raised surface. */
+.table tfoot td,
+.table tfoot th {
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 0;
+  background: color-mix(in srgb, var(--sunken) 55%, var(--surface));
+  font-weight: 600;
+}
+
+.dense th,
+.dense td {
+  padding: var(--s2) var(--s3);
+  font-size: var(--text-sm);
+}
+
+.table .right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .hideOnPhone {
+    display: none;
+  }
+
+  .table th,
+  .table td {
+    padding: var(--s3) var(--s2);
+  }
+
+  .table th:first-child,
+  .table td:first-child {
+    padding-left: var(--s3);
+  }
+
+  .table th:last-child,
+  .table td:last-child {
+    padding-right: var(--s3);
+  }
+}
+
+@media print {
+  .frame {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .table thead th,
+  .table tfoot td,
+  .table tfoot th {
+    background: transparent;
+  }
+
+  .table th,
+  .table td {
+    padding-left: var(--s2);
+    padding-right: var(--s2);
+  }
+
+  .table th:first-child,
+  .table td:first-child {
+    padding-left: 0;
+  }
+
+  .table th:last-child,
+  .table td:last-child {
+    padding-right: 0;
+  }
+}

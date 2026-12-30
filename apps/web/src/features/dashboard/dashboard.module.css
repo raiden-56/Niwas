@@ -1,0 +1,501 @@
+/* Rows in the dashboard lists */
+.rowLine {
+  display: block;
+}
+
+.due {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------------------------------------
+   The top of a dashboard: one night panel with the figure that matters, and a short list beside it
+   ------------------------------------------------------------------------------------------ */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+}
+
+@media (min-width: 1100px) {
+  .top {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--s5);
+  }
+}
+
+/* The one dark panel on the screen. The tone shift stays inside the night ramp. */
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--s5);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, var(--night-2), var(--night));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    var(--shadow-md);
+}
+
+.heroHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.heroLabel {
+  color: var(--ink-2);
+}
+
+.heroLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.heroLink:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.heroFigure {
+  margin-top: var(--s3);
+  font-size: 2rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.heroNote {
+  margin-top: var(--s2);
+  color: var(--ink-2);
+}
+
+/* How much of the month's rent is in: one goal, so one bar. */
+.meter {
+  height: 8px;
+  margin-top: var(--s5);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.meterFill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--chart-mark);
+}
+
+.heroFacts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: var(--s5);
+  border-top: var(--hairline);
+}
+
+.heroFacts > li + li {
+  border-top: var(--hairline);
+}
+
+.heroFact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px var(--s3);
+  padding: var(--s3) 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.heroFact:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.heroFactLabel {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.heroFactValue {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.heroFactNote {
+  grid-column: 1 / -1;
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+.toneDanger {
+  color: var(--danger);
+}
+
+.toneWarn {
+  color: var(--warn);
+}
+
+/* The manager's queue: four counts side by side. */
+.queue {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s5) var(--s4);
+  margin-top: var(--s5);
+}
+
+.queueItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.queueItem:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.queueFigure {
+  font-size: 2.5rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.queueLabel {
+  margin-top: var(--s2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.queueNote {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+}
+
+@media (min-width: 720px) {
+  .hero {
+    padding: var(--s6);
+  }
+
+  .heroFigure {
+    font-size: var(--text-3xl);
+  }
+
+  .heroFacts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-top: var(--s4);
+  }
+
+  .heroFacts > li + li {
+    padding-left: var(--s4);
+    border-top: 0;
+    border-left: var(--hairline);
+  }
+
+  .heroFact {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0;
+  }
+
+  /* The counts sit on the bottom edge of the panel, whatever height the list beside it gives it. */
+  .queue {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin-top: auto;
+    padding-top: var(--s6);
+  }
+
+  .queue > li + li {
+    padding-left: var(--s4);
+    border-left: var(--hairline);
+  }
+}
+
+/* The short list beside the panel: a label, what it compares to, and the figure. */
+.glance {
+  display: grid;
+  grid-auto-rows: 1fr;
+  min-width: 0;
+  border: var(--hairline);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.glance > li + li {
+  border-top: var(--hairline);
+}
+
+.glanceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  height: 100%;
+  min-height: 68px;
+  padding: var(--s3) 20px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+a.glanceRow:hover {
+  background: color-mix(in srgb, var(--sunken) 45%, var(--surface));
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a.glanceRow:focus-visible {
+  outline-offset: -2px;
+}
+
+.glanceText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.glanceLabel {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.glanceNote {
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+
+.glanceValue {
+  flex: none;
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Rent billed and collected, month by month
+   ------------------------------------------------------------------------------------------ */
+.chartCard {
+  padding: var(--s4);
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 720px) {
+  .chartCard {
+    padding: var(--s5);
+  }
+}
+
+/* The heading of the chart reads out the month under the pointer or the keyboard focus. */
+.chartHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s3) var(--s5);
+}
+
+.readoutMonth {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.readoutFigure {
+  margin-top: var(--s1);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.readoutOf {
+  color: var(--ink-2);
+  font-size: var(--text-md);
+  font-weight: 400;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.legend > li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.swatchBilled {
+  border: 1px solid var(--chart-context);
+  background: color-mix(in srgb, var(--chart-context) 14%, var(--surface));
+}
+
+.swatchCollected {
+  background: var(--chart-mark);
+}
+
+.plot {
+  margin-top: var(--s5);
+  min-height: 260px;
+}
+
+.svg {
+  display: block;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--rule);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.gridBase {
+  stroke: var(--rule-strong);
+}
+
+.axisText {
+  fill: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Billed is the outline; collected fills it. The gap at the top is what is still owed. */
+.billed {
+  fill: color-mix(in srgb, var(--chart-context) 14%, var(--surface));
+  stroke: var(--chart-context);
+  stroke-width: 1;
+}
+
+.collected {
+  fill: var(--chart-mark);
+  stroke: var(--chart-mark);
+  stroke-width: 1;
+}
+
+.billed,
+.collected,
+.month .axisText {
+  transition:
+    opacity var(--t-menu) var(--ease),
+    fill var(--t-fast) var(--ease);
+}
+
+/* Each month is one target, wider and taller than its column. */
+.month {
+  outline: none;
+  cursor: default;
+}
+
+.hit {
+  fill: transparent;
+}
+
+/* While one month is being read, the others step back. */
+.plotActive .month:not(.monthActive) .billed,
+.plotActive .month:not(.monthActive) .collected {
+  opacity: 0.4;
+}
+
+.monthActive .hit {
+  fill: color-mix(in srgb, var(--sunken) 70%, var(--surface));
+}
+
+.monthActive .axisText {
+  fill: var(--ink);
+}
+
+.month:focus-visible .hit {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.chartNote {
+  margin-top: var(--s2);
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.figures {
+  margin-top: var(--s4);
+}
+
+@media (forced-colors: active) {
+  .billed {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .collected {
+    fill: CanvasText;
+    stroke: CanvasText;
+  }
+
+  .swatchBilled {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+
+  .swatchCollected {
+    background: CanvasText;
+  }
+
+  .swatch {
+    forced-color-adjust: none;
+  }
+
+  .hero,
+  .meter {
+    border: 1px solid CanvasText;
+  }
+
+  .meterFill {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
+@media print {
+  .billed,
+  .collected,
+  .swatch,
+  .hero,
+  .meterFill {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

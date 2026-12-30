@@ -1,0 +1,81 @@
+/* An action is a dotted code. It may wrap after a dot or an underscore, never inside a word. */
+.action {
+  overflow-wrap: break-word;
+}
+
+/* On a wide window the code stays on one line. */
+@media (min-width: 1360px) {
+  .action {
+    white-space: nowrap;
+  }
+}
+
+/* A reference number such as EXP-2026-000001 is read as one thing; it does not break at its hyphens. */
+.ref {
+  white-space: nowrap;
+}
+
+/* A record id is one long unbroken string; let it wrap rather than widen the table. */
+.id {
+  overflow-wrap: anywhere;
+}
+
+.openRow > td {
+  border-bottom-color: transparent;
+}
+
+.detailRow > td {
+  background: var(--sunken);
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3) var(--s5);
+  margin: 0;
+}
+
+.summary dt {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.summary dd {
+  margin: 0;
+}
+
+.changes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+}
+
+@media (min-width: 720px) {
+  .summary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .changes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.value {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.pre {
+  margin: 0;
+  padding: var(--s3);
+  border: var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,233 @@
+/* Label and value pairs */
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4) var(--s5);
+}
+
+/* As many columns as fit, four at most: a wide screen is used, and a side panel still reads. */
+.cols2,
+.cols3 {
+  grid-template-columns: repeat(auto-fit, minmax(max(168px, (100% - 3 * var(--s5)) / 4), 1fr));
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.term {
+  margin-bottom: 2px;
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+
+.value {
+  overflow-wrap: anywhere;
+}
+
+/* Headline figures: a label, a figure and what it compares to. Nothing else. */
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+}
+
+@media (min-width: 720px) {
+  .statGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s4);
+  }
+}
+
+@media (min-width: 1100px) {
+  .statGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+  padding: var(--s4);
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease);
+}
+
+@media (min-width: 720px) {
+  .stat {
+    padding: 20px;
+  }
+}
+
+.statLink:hover {
+  border-color: var(--rule-strong);
+  background: color-mix(in srgb, var(--sunken) 40%, var(--surface));
+  color: var(--ink);
+}
+
+.statLink:focus-visible {
+  outline-offset: 2px;
+}
+
+.statLabel {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.statValue {
+  font-size: 1.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.statDanger {
+  color: var(--danger);
+}
+
+.statWarn {
+  color: var(--warn);
+}
+
+.statNote {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+@media (max-width: 479px) {
+  .statValue {
+    font-size: 1.375rem;
+  }
+}
+
+/* Timeline: the rule down the left joins the events; the latest one is filled in. */
+.timeline {
+  border-left: 1px solid var(--rule-strong);
+  margin-left: 5px;
+}
+
+.event {
+  position: relative;
+  padding: 0 0 var(--s5) var(--s5);
+}
+
+.event:last-child {
+  padding-bottom: 0;
+}
+
+.event::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--rule-strong);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.event:last-child::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-wash);
+}
+
+.eventTitle {
+  font-weight: 500;
+}
+
+.eventMeta {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.eventBody {
+  margin-top: var(--s1);
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+/* Row list */
+.rows {
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.rows > li + li {
+  border-top: var(--hairline);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s4);
+  color: var(--ink);
+  text-decoration: none;
+  min-height: 56px;
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+@media (min-width: 720px) {
+  .row {
+    padding: var(--s4) 20px;
+  }
+}
+
+.rowLink:hover {
+  background: color-mix(in srgb, var(--sunken) 45%, var(--surface));
+  color: var(--ink);
+}
+
+.rowLink:focus-visible {
+  outline-offset: -2px;
+}
+
+.rowMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.rowTitle {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.rowLink:hover .rowTitle {
+  color: var(--accent);
+}
+
+.rowDetail {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.rowAside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--s2);
+  flex: none;
+  max-width: 50%;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

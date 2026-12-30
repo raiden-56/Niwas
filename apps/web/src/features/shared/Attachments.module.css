@@ -1,0 +1,9 @@
+.groups > * + * {
+  margin-top: var(--s5);
+}
+
+.stage {
+  margin-bottom: var(--s2);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}

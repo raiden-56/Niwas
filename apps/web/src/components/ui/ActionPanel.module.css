@@ -1,0 +1,76 @@
+/* "What you can do": the one place on a detail screen where things are changed. */
+.panel {
+  border: var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  padding: var(--s4);
+  container-type: inline-size;
+}
+
+@media (min-width: 640px) {
+  .panel {
+    padding: 20px;
+  }
+}
+
+.title {
+  font-size: var(--text-md);
+  padding-bottom: var(--s3);
+  border-bottom: var(--hairline);
+}
+
+.empty {
+  margin-top: var(--s3);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin-top: var(--s4);
+}
+
+.open {
+  margin-top: var(--s4);
+}
+
+/* Across the top of a screen the panel is wide: the buttons sit in a row, and an open form keeps a
+   width that is comfortable to read and fill in. */
+@container (min-width: 560px) {
+  .buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .buttons > li {
+    min-width: 200px;
+  }
+
+  .open {
+    max-width: 640px;
+  }
+}
+
+.openHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s3);
+}
+
+.openTitle {
+  font-size: var(--text-md);
+}
+
+.openTitle:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.intro {
+  color: var(--ink-2);
+}
